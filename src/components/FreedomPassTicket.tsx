@@ -12,7 +12,6 @@ import {
   CheckCircle2,
   RefreshCw,
   Ticket,
-  Shirt,
 } from 'lucide-react';
 import { toPng } from 'html-to-image';
 import { StudentData } from '../types';
@@ -358,12 +357,6 @@ export const FreedomPassTicket: React.FC<FreedomPassTicketProps> = ({
                   <div className="flex items-center gap-2">
                     <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                     <span className="font-semibold text-slate-200 truncate">Vivekanandha School – UTR</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Shirt className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                    <span className="font-semibold text-amber-300 truncate">
-                      Dress: {studentData.assignedDress || `White Uniform with Tricolor Badge`}
-                    </span>
                   </div>
                 </div>
 

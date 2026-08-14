@@ -17,8 +17,8 @@ export const EventScheduleCard: React.FC<EventScheduleCardProps> = () => {
   const scheduleItems = [
     {
       time: '09:00 AM',
-      title: 'Flag Hoisting & National Anthem',
-      desc: 'Solemn flag hoisting followed by the National Anthem.',
+      title: 'Flag Hoisting & Flag Song',
+      desc: 'Flag hoisting followed by the Flag Song.',
       icon: Flag,
       iconColor: 'text-amber-400',
       iconBg: 'bg-amber-500/10 border-amber-500/30',
