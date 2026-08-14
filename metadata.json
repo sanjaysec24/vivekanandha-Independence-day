@@ -1,0 +1,6 @@
+{
+  "name": "Freedom Pass 🇮🇳",
+  "description": "80th Independence Day Celebration 2026 Digital Ticket portal for Vivekanandha School – UTR parents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
