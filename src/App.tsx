@@ -95,9 +95,9 @@ export default function App() {
 
       {/* Centered Mobile-First Main Frame */}
       <motion.div
-        initial={showIntro ? { opacity: 0.8, filter: 'blur(8px)', scale: 0.99 } : { opacity: 1, filter: 'blur(0px)', scale: 1 }}
-        animate={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
-        transition={{ duration: 0.7, ease: 'easeOut' }}
+        initial={showIntro ? { opacity: 0.95, scale: 0.99 } : { opacity: 1, scale: 1 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.6, ease: 'easeOut' }}
         className="w-full max-w-md mx-auto min-h-screen flex flex-col shadow-2xl bg-slate-950 border-x border-slate-800/40 relative"
       >
         {/* Sticky School Topbar Header */}
@@ -126,7 +126,7 @@ export default function App() {
           />
 
           {/* Event Highlights & Programme Schedule */}
-          <EventScheduleCard />
+          <EventScheduleCard studentData={studentData} />
         </main>
 
         {/* Footer */}

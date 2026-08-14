@@ -20,4 +20,5 @@ export interface StudentData {
   name: string;
   className: string;
   ticketId?: string;
+  assignedDress?: string;
 }

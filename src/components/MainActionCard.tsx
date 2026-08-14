@@ -25,8 +25,8 @@ export const MainActionCard: React.FC<MainActionCardProps> = ({ onScrollToForm }
 
         {/* Card Header & Title */}
         <div className="relative z-10 flex items-start gap-3.5 mb-3">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-500/40 flex items-center justify-center text-2xl shadow-inner shrink-0">
-            🎟️
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-500/40 flex items-center justify-center shadow-inner shrink-0 text-amber-400">
+            <Ticket className="w-6 h-6 text-amber-400 drop-shadow-sm" />
           </div>
           <div>
             <div className="text-[10px] font-bold uppercase tracking-wider text-amber-400">

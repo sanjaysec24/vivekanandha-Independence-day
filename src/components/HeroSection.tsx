@@ -108,7 +108,7 @@ export const HeroSection: React.FC = () => {
 
           <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-2 flex flex-col items-center justify-center text-center shadow-sm">
             <Clock className="w-3.5 h-3.5 text-sky-400 mb-1" />
-            <span className="text-[10px] font-bold text-slate-200 leading-tight">8:00 AM IST</span>
+            <span className="text-[10px] font-bold text-slate-200 leading-tight">09:00 AM IST</span>
             <span className="text-[8px] text-slate-400 uppercase font-medium">Sharp Entry</span>
           </div>
 

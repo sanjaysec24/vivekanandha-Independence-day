@@ -9,6 +9,7 @@ import {
   Sparkles,
   Trash2,
   ChevronDown,
+  Ticket,
 } from 'lucide-react';
 import { StudentData } from '../types';
 
@@ -227,7 +228,7 @@ export const StudentDetailsForm: React.FC<StudentDetailsFormProps> = ({
         {/* Section Heading */}
         <div className="mb-5 text-left">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xl">🎟️</span>
+            <Ticket className="w-5 h-5 text-amber-400 shrink-0" />
             <h2 className="text-base sm:text-lg font-bold text-slate-100 tracking-tight">
               Create Your Child's Freedom Pass
             </h2>

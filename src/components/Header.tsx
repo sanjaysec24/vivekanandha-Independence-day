@@ -19,7 +19,7 @@ export const Header: React.FC = () => {
               VIVEKANANDHA SCHOOL
             </div>
             <div className="text-[10px] font-semibold tracking-wider text-slate-400 leading-tight">
-              UTR BRANCH • ESTD. 2009
+              UTHIRAMERUR • ESTD. 2009
             </div>
           </div>
         </div>

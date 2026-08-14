@@ -11,6 +11,8 @@ import {
   Download,
   CheckCircle2,
   RefreshCw,
+  Ticket,
+  Shirt,
 } from 'lucide-react';
 import { toPng } from 'html-to-image';
 import { StudentData } from '../types';
@@ -351,11 +353,17 @@ export const FreedomPassTicket: React.FC<FreedomPassTicketProps> = ({
                   </div>
                   <div className="flex items-center gap-2">
                     <Clock className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                    <span className="font-semibold text-slate-200 truncate">Independence Day Celebration (08:00 AM)</span>
+                    <span className="font-semibold text-slate-200 truncate">Independence Day Celebration (09:00 AM)</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                     <span className="font-semibold text-slate-200 truncate">Vivekanandha School – UTR</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Shirt className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <span className="font-semibold text-amber-300 truncate">
+                      Dress: {studentData.assignedDress || `White Uniform with Tricolor Badge`}
+                    </span>
                   </div>
                 </div>
 
@@ -389,7 +397,7 @@ export const FreedomPassTicket: React.FC<FreedomPassTicketProps> = ({
                   {/* Stub Top Header */}
                   <div className="flex items-center justify-between border-b border-slate-800/80 pb-2 mb-2 gap-2 min-w-0">
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <span className="text-sm sm:text-base shrink-0">🎟️</span>
+                      <Ticket className="w-4 h-4 text-amber-400 shrink-0" />
                       <div className="min-w-0">
                         <span className="text-[11px] sm:text-xs font-black tracking-wider text-amber-400 uppercase block leading-none truncate">
                           FREEDOM PASS
@@ -607,8 +615,8 @@ export const FreedomPassTicket: React.FC<FreedomPassTicketProps> = ({
       ) : (
         /* Empty State / Prompt before Form Submission */
         <div className="relative overflow-hidden rounded-2xl border-2 border-dashed border-slate-800 bg-slate-900/40 p-6 text-center backdrop-blur-sm">
-          <div className="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-2xl mx-auto mb-3 shadow-inner">
-            🎟️
+          <div className="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center mx-auto mb-3 shadow-inner">
+            <Ticket className="w-7 h-7 text-amber-400/80" />
           </div>
           <h4 className="text-sm font-bold text-slate-200 mb-1">
             Personalized Freedom Pass Preview
