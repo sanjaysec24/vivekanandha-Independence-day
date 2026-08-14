@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Calendar,
@@ -32,20 +32,57 @@ export const FreedomPassTicket: React.FC<FreedomPassTicketProps> = ({
   const [downloadStatus, setDownloadStatus] = useState<'idle' | 'preparing' | 'success' | 'error'>('idle');
   const [downloadError, setDownloadError] = useState<string>('');
   const [hasDownloaded, setHasDownloaded] = useState<boolean>(false);
+  const [dimensions, setDimensions] = useState<{ width: number; height: number; notchY: number }>({
+    width: 360,
+    height: 800,
+    notchY: 540,
+  });
 
   const ticketRef = useRef<HTMLDivElement>(null);
+  const perforationRef = useRef<HTMLDivElement>(null);
 
   // Dynamic font sizing for student name to handle short and long names gracefully without overflowing
   const getNameTypographyClass = (name: string) => {
     const len = name.length;
-    if (len <= 12) {
-      return 'text-2xl sm:text-3xl tracking-tight';
-    } else if (len <= 20) {
-      return 'text-lg sm:text-2xl tracking-normal';
+    if (len <= 10) {
+      return 'text-xl sm:text-2xl tracking-tight';
+    } else if (len <= 18) {
+      return 'text-lg sm:text-xl tracking-normal';
+    } else if (len <= 26) {
+      return 'text-sm sm:text-base tracking-tight leading-snug';
     } else {
-      return 'text-base sm:text-lg tracking-tight leading-snug';
+      return 'text-xs sm:text-sm tracking-tight leading-snug';
     }
   };
+
+  const updateDimensions = useCallback(() => {
+    if (ticketRef.current && perforationRef.current) {
+      const ticketRect = ticketRef.current.getBoundingClientRect();
+      const perfRect = perforationRef.current.getBoundingClientRect();
+      const relativeNotchY = perfRect.top - ticketRect.top + perfRect.height / 2;
+      if (ticketRect.width > 0 && ticketRect.height > 0) {
+        setDimensions({
+          width: Math.round(ticketRect.width),
+          height: Math.round(ticketRect.height),
+          notchY: Math.round(relativeNotchY),
+        });
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    updateDimensions();
+    const t1 = setTimeout(updateDimensions, 60);
+    const t2 = setTimeout(updateDimensions, 250);
+    const t3 = setTimeout(updateDimensions, 600);
+    window.addEventListener('resize', updateDimensions);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+      window.removeEventListener('resize', updateDimensions);
+    };
+  }, [updateDimensions, studentData]);
 
   const handleConfirmReset = () => {
     setHasDownloaded(false);
@@ -83,7 +120,6 @@ export const FreedomPassTicket: React.FC<FreedomPassTicketProps> = ({
         pixelRatio: 2.5,
         cacheBust: true,
         skipFonts: true,
-        backgroundColor: '#081020',
         filter: (node: HTMLElement) => {
           // Never include outer interactive overlays if any
           return !node.classList?.contains('exclude-from-export');
@@ -109,6 +145,25 @@ export const FreedomPassTicket: React.FC<FreedomPassTicketProps> = ({
       setDownloadError('Could not generate image. Please tap Try Again.');
     }
   };
+
+  const cornerRadius = 24;
+  const notchRadius = 14;
+  const safeNotchY = Math.max(
+    cornerRadius + notchRadius + 20,
+    Math.min(dimensions.height - cornerRadius - notchRadius - 20, dimensions.notchY)
+  );
+  const w = dimensions.width;
+  const h = dimensions.height;
+  const r = cornerRadius;
+  const nr = notchRadius;
+  const ny = safeNotchY;
+
+  // Single continuous SVG path forming:
+  // - Top rounded corners
+  // - Right straight edge & inward semicircular notch
+  // - Bottom rounded corners
+  // - Left straight edge & inward semicircular notch
+  const ticketSvgPath = `M ${r} 0 H ${w - r} A ${r} ${r} 0 0 1 ${w} ${r} V ${ny - nr} A ${nr} ${nr} 0 0 0 ${w} ${ny + nr} V ${h - r} A ${r} ${r} 0 0 1 ${w - r} ${h} H ${r} A ${r} ${r} 0 0 1 0 ${h - r} V ${ny + nr} A ${nr} ${nr} 0 0 0 0 ${ny - nr} V ${r} A ${r} ${r} 0 0 1 ${r} 0 Z`;
 
   return (
     <section
@@ -146,242 +201,273 @@ export const FreedomPassTicket: React.FC<FreedomPassTicketProps> = ({
           <div
             ref={ticketRef}
             id="freedom-pass-card"
-            className="relative overflow-hidden rounded-3xl bg-[#081020] border-2 border-amber-500/40 shadow-[0_20px_60px_rgba(0,0,0,0.85)] text-slate-100"
+            className="relative w-full text-slate-100 filter drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
           >
-            {/* Top Tricolor Accent Bar */}
-            <div className="h-2 w-full grid grid-cols-3">
-              <div className="bg-[#FF9933]"></div>
-              <div className="bg-white"></div>
-              <div className="bg-[#138808]"></div>
-            </div>
+            {/* SVG Boundary Definition & Continuous Border with Genuine Inward Semicircular Notches */}
+            <svg
+              className="absolute inset-0 w-full h-full pointer-events-none z-30 overflow-visible"
+              width={w}
+              height={h}
+              viewBox={`0 0 ${w} ${h}`}
+            >
+              <defs>
+                <clipPath id="freedom-pass-ticket-clip">
+                  <path d={ticketSvgPath} />
+                </clipPath>
+              </defs>
+              {/* Continuous perimeter amber border following true ticket shape */}
+              <path
+                d={ticketSvgPath}
+                fill="none"
+                stroke="rgba(245, 158, 11, 0.45)"
+                strokeWidth="2"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
 
-            {/* Background Decorative Ambient Tricolor Shapes */}
-            <div className="absolute top-0 right-0 w-48 h-48 bg-[#FF9933]/15 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute top-1/3 left-0 w-44 h-44 bg-sky-600/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-24 right-0 w-52 h-52 bg-[#138808]/15 rounded-full blur-3xl pointer-events-none" />
-
-            {/* Subtle Ashoka Chakra Watermark in Background */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.06] pointer-events-none">
-              <AshokaChakra size={320} color="#38bdf8" />
-            </div>
-
-            {/* ================= 1. TOP SCHOOL BRANDING (Highest Priority) ================= */}
-            <div className="relative z-10 pt-5 px-4 sm:px-5 pb-3 text-center border-b border-slate-800/80 bg-gradient-to-b from-slate-900/90 to-transparent">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/80 border border-slate-800 text-[10px] font-semibold text-slate-400 mb-2">
-                <span>ESTD. 2009</span>
-                <span>•</span>
-                <span className="text-amber-400 font-bold">OFFICIAL CELEBRATION PASS</span>
+            {/* Inner Content Surface Clipped to Real Ticket Geometry */}
+            <div
+              className="relative w-full"
+              style={{
+                backgroundColor: '#081020',
+                clipPath: 'url(#freedom-pass-ticket-clip)',
+                WebkitClipPath: 'url(#freedom-pass-ticket-clip)',
+              }}
+            >
+              {/* Top Tricolor Accent Bar */}
+              <div className="h-2 w-full grid grid-cols-3">
+                <div className="bg-[#FF9933]"></div>
+                <div className="bg-white"></div>
+                <div className="bg-[#138808]"></div>
               </div>
 
-              {/* Main Prominent School Name */}
-              <h1 className="text-xl sm:text-2xl font-black tracking-wider text-slate-100 uppercase font-heading drop-shadow-md leading-tight">
-                VIVEKANANDHA SCHOOL – UTR
-              </h1>
+              {/* Background Decorative Ambient Tricolor Shapes */}
+              <div className="absolute top-0 right-0 w-48 h-48 bg-[#FF9933]/15 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute top-1/3 left-0 w-44 h-44 bg-sky-600/10 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute bottom-24 right-0 w-52 h-52 bg-[#138808]/15 rounded-full blur-3xl pointer-events-none" />
 
-              {/* Event Year & Date Subtitle */}
-              <div className="mt-1 text-xs font-bold text-amber-400 tracking-wide flex items-center justify-center gap-1.5">
-                <span>80th Independence Day Celebration 2026</span>
-                <span>🇮🇳</span>
+              {/* Subtle Ashoka Chakra Watermark in Background */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.06] pointer-events-none">
+                <AshokaChakra size={320} color="#38bdf8" />
               </div>
 
-              <div className="mt-1 text-[11px] font-extrabold tracking-widest text-slate-300 uppercase">
-                15 AUGUST 2026
-              </div>
-            </div>
-
-            {/* ================= PATRIOTIC RIBBON & GREETING ================= */}
-            <div className="relative z-10 pt-3 pb-1 px-4 sm:px-5 text-center">
-              {/* Flowing Tricolor Ribbon Graphic */}
-              <div className="flex items-center justify-center gap-2 mb-1">
-                <div className="h-[2px] w-8 sm:w-10 bg-gradient-to-r from-transparent to-[#FF9933]" />
-                <AshokaChakra size={18} color="#38bdf8" />
-                <div className="h-[2px] w-8 sm:w-10 bg-gradient-to-l from-transparent to-[#138808]" />
-              </div>
-
-              {/* Main Heading: HAPPY INDEPENDENCE DAY */}
-              <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-200 to-emerald-400 uppercase font-heading drop-shadow">
-                HAPPY INDEPENDENCE DAY 🇮🇳
-              </h2>
-
-              <p className="text-[11px] font-bold text-slate-300 mt-0.5 tracking-wide">
-                Celebrating 80 Years of Freedom
-              </p>
-            </div>
-
-            {/* ================= 2. STUDENT PHOTO & 3. STUDENT NAME (Second & Third Priority) ================= */}
-            <div className="relative z-10 py-2.5 px-4 sm:px-5 text-center flex flex-col items-center">
-              {/* Student Photo Frame - Crisp Aspect Ratio & Tricolor Border */}
-              <div className="relative my-2">
-                <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-3xl p-1 bg-gradient-to-tr from-[#FF9933] via-white to-[#138808] shadow-[0_0_20px_rgba(255,153,51,0.25)]">
-                  <div className="w-full h-full rounded-[22px] overflow-hidden bg-slate-950 border border-slate-900 flex items-center justify-center">
-                    <img
-                      src={studentData.photoUrl}
-                      alt={studentData.name}
-                      crossOrigin="anonymous"
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
+              {/* ================= 1. TOP SCHOOL BRANDING (Highest Priority) ================= */}
+              <div className="relative z-10 pt-5 px-5 sm:px-6 pb-3 text-center border-b border-slate-800/80 bg-gradient-to-b from-slate-900/90 to-transparent">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/80 border border-slate-800 text-[9.5px] sm:text-[10px] font-semibold text-slate-400 mb-2">
+                  <span>ESTD. 2009</span>
+                  <span>•</span>
+                  <span className="text-amber-400 font-bold">OFFICIAL CELEBRATION PASS</span>
                 </div>
 
-                {/* Verified Indian Flag Badge */}
-                <div className="absolute -bottom-1.5 -right-1.5 bg-slate-900 border-2 border-amber-400 rounded-full p-1.5 shadow-lg flex items-center justify-center">
-                  <span className="text-xs leading-none">🇮🇳</span>
+                {/* Main Prominent School Name */}
+                <h1 className="text-lg sm:text-xl font-black tracking-wider text-slate-100 uppercase font-heading drop-shadow-md leading-tight max-w-[280px] sm:max-w-[320px] mx-auto">
+                  VIVEKANANDHA SCHOOL – UTR
+                </h1>
+
+                {/* Event Year & Date Subtitle */}
+                <div className="mt-1 text-[11px] sm:text-xs font-bold text-amber-400 tracking-wide flex items-center justify-center gap-1.5">
+                  <span>80th Independence Day Celebration 2026</span>
+                  <span>🇮🇳</span>
+                </div>
+
+                <div className="mt-1 text-[10px] sm:text-[11px] font-extrabold tracking-widest text-slate-300 uppercase">
+                  15 AUGUST 2026
                 </div>
               </div>
 
-              {/* Student Name in Large, Bold Dynamic Typography */}
-              <div className="w-full max-w-[280px] sm:max-w-[320px] mx-auto mt-2 px-1">
-                <h3
-                  className={`font-black text-white uppercase font-heading break-words drop-shadow-md leading-tight ${getNameTypographyClass(
-                    studentData.name
-                  )}`}
-                >
-                  {studentData.name.toUpperCase()}
-                </h3>
-              </div>
-
-              {/* Class Selection Pill */}
-              <div className="mt-2">
-                <span className="inline-flex items-center px-4 py-1 rounded-full bg-gradient-to-r from-amber-500/20 via-sky-500/20 to-emerald-500/20 border border-amber-400/60 text-xs sm:text-sm font-extrabold tracking-widest text-amber-300 uppercase shadow-inner">
-                  {studentData.className.toUpperCase()}
-                </span>
-              </div>
-
-              {/* Personalized Welcome Line */}
-              <p className="text-[11px] font-semibold text-slate-300/90 mt-2 max-w-[270px] leading-snug flex items-center justify-center gap-1">
-                <span>Proudly celebrating freedom with</span>
-                <span className="text-amber-300 font-bold">{studentData.name}</span>
-                <span>🇮🇳</span>
-              </p>
-            </div>
-
-            {/* ================= EVENT INFORMATION ================= */}
-            <div className="relative z-10 mx-4 sm:mx-5 my-2 p-3 rounded-2xl bg-slate-950/80 border border-slate-800/90 text-left space-y-1.5">
-              <div className="grid grid-cols-1 gap-1.5 text-xs text-slate-300">
-                <div className="flex items-center gap-2">
-                  <Calendar className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                  <span className="font-semibold text-slate-200">15 August 2026</span>
+              {/* ================= PATRIOTIC RIBBON & GREETING ================= */}
+              <div className="relative z-10 pt-3 pb-1 px-5 sm:px-6 text-center">
+                {/* Flowing Tricolor Ribbon Graphic */}
+                <div className="flex items-center justify-center gap-2 mb-1">
+                  <div className="h-[2px] w-8 sm:w-10 bg-gradient-to-r from-transparent to-[#FF9933]" />
+                  <AshokaChakra size={16} color="#38bdf8" />
+                  <div className="h-[2px] w-8 sm:w-10 bg-gradient-to-l from-transparent to-[#138808]" />
                 </div>
-                <div className="flex items-center gap-2">
-                  <Clock className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                  <span className="font-semibold text-slate-200">Independence Day Celebration (08:00 AM)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span className="font-semibold text-slate-200">Vivekanandha School – UTR</span>
-                </div>
-              </div>
 
-              <div className="pt-1.5 border-t border-slate-800/80 text-center">
-                <p className="text-[10px] font-medium text-slate-400 italic">
-                  “Let us honor the past, celebrate the present, and inspire the future.”
+                {/* Main Heading: HAPPY INDEPENDENCE DAY */}
+                <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-200 to-emerald-400 uppercase font-heading drop-shadow">
+                  HAPPY INDEPENDENCE DAY 🇮🇳
+                </h2>
+
+                <p className="text-[10.5px] sm:text-[11px] font-bold text-slate-300 mt-0.5 tracking-wide">
+                  Celebrating 80 Years of Freedom
                 </p>
               </div>
-            </div>
 
-            {/* ================= PERFORATED SEPARATION LINE ================= */}
-            <div className="relative my-2.5 flex items-center justify-between">
-              {/* Left Notch */}
-              <div className="w-4 h-7 bg-slate-950 border-r-2 border-amber-500/40 rounded-r-full -ml-[2px]" />
-
-              {/* Perforated Dotted Line */}
-              <div className="flex-1 border-b-2 border-dashed border-slate-700/80 mx-2" />
-
-              {/* Center Stub Badge */}
-              <span className="text-[9px] font-extrabold uppercase tracking-widest text-slate-400 bg-[#081020] px-2 py-0.5 border border-slate-800 rounded-md">
-                TICKET STUB
-              </span>
-
-              <div className="flex-1 border-b-2 border-dashed border-slate-700/80 mx-2" />
-
-              {/* Right Notch */}
-              <div className="w-4 h-7 bg-slate-950 border-l-2 border-amber-500/40 rounded-l-full -mr-[2px]" />
-            </div>
-
-            {/* ================= FREEDOM PASS DIGITAL ADMISSION STUB ================= */}
-            <div className="relative z-10 px-4 sm:px-5 pb-4 pt-1">
-              <div className="bg-slate-950/90 p-3 rounded-2xl border border-amber-500/30 shadow-inner">
-                {/* Stub Top Header */}
-                <div className="flex items-center justify-between border-b border-slate-800/80 pb-2 mb-2.5">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-base">🎟️</span>
-                    <div>
-                      <span className="text-xs font-black tracking-wider text-amber-400 uppercase block leading-none">
-                        FREEDOM PASS
-                      </span>
-                      <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">
-                        DIGITAL ADMISSION
-                      </span>
+              {/* ================= 2. STUDENT PHOTO & 3. STUDENT NAME (Second & Third Priority) ================= */}
+              <div className="relative z-10 py-2.5 px-5 sm:px-6 text-center flex flex-col items-center">
+                {/* Student Photo Frame - Crisp Aspect Ratio & Tricolor Border */}
+                <div className="relative my-2">
+                  <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl p-1 bg-gradient-to-tr from-[#FF9933] via-white to-[#138808] shadow-[0_0_20px_rgba(255,153,51,0.25)]">
+                    <div className="w-full h-full rounded-[22px] overflow-hidden bg-slate-950 border border-slate-900 flex items-center justify-center">
+                      <img
+                        src={studentData.photoUrl}
+                        alt={studentData.name}
+                        crossOrigin="anonymous"
+                        className="w-full h-full object-cover object-center"
+                      />
                     </div>
                   </div>
 
-                  {/* Admit One Badge */}
-                  <span className="px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-700/60 text-[9px] sm:text-[10px] font-extrabold text-emerald-300 tracking-wider">
-                    ADMIT ONE
+                  {/* Verified Indian Flag Badge */}
+                  <div className="absolute -bottom-1 -right-1 bg-slate-900 border-2 border-amber-400 rounded-full p-1 shadow-md flex items-center justify-center">
+                    <span className="text-[11px] leading-none">🇮🇳</span>
+                  </div>
+                </div>
+
+                {/* Student Name in Large, Bold Dynamic Typography */}
+                <div className="w-full max-w-[240px] xs:max-w-[270px] sm:max-w-[300px] mx-auto mt-2 px-1 text-center">
+                  <h3
+                    className={`font-black text-white uppercase font-heading break-words drop-shadow-md leading-tight ${getNameTypographyClass(
+                      studentData.name
+                    )}`}
+                    style={{ overflowWrap: 'anywhere', wordBreak: 'break-word' }}
+                  >
+                    {studentData.name.toUpperCase()}
+                  </h3>
+                </div>
+
+                {/* Class Selection Pill */}
+                <div className="mt-2">
+                  <span className="inline-flex items-center px-3.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500/20 via-sky-500/20 to-emerald-500/20 border border-amber-400/60 text-xs sm:text-sm font-extrabold tracking-wider text-amber-300 uppercase shadow-inner whitespace-nowrap">
+                    {studentData.className.toUpperCase()}
                   </span>
                 </div>
 
-                {/* Stub Details & Real QR Code */}
-                <div className="flex items-center justify-between gap-2.5">
-                  {/* Left Column: Unique Ticket ID & Status */}
-                  <div className="flex-1 space-y-1.5 text-left min-w-0">
-                    <div>
-                      <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400 block mb-0.5">
-                        TICKET ID
-                      </span>
-                      <div className="font-mono font-bold text-xs sm:text-sm tracking-wider text-amber-300 bg-slate-900 px-2 py-1 rounded-lg border border-amber-500/30 inline-block shadow-sm">
-                        {studentData.ticketId || 'UTR80-PENDING'}
-                      </div>
-                    </div>
+                {/* Personalized Welcome Line */}
+                <p className="text-[10.5px] sm:text-[11px] font-semibold text-slate-300/90 mt-2 max-w-[240px] xs:max-w-[270px] leading-snug mx-auto flex flex-wrap items-center justify-center gap-1">
+                  <span>Proudly celebrating freedom with</span>
+                  <span className="text-amber-300 font-bold">{studentData.name}</span>
+                  <span>🇮🇳</span>
+                </p>
+              </div>
 
-                    {/* Status Badge: VALID FOR ENTRY */}
-                    <div>
-                      <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400 block mb-0.5">
-                        ENTRY STATUS
-                      </span>
-                      <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-[9px] sm:text-[10px] font-extrabold text-emerald-300">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        <span>VALID FOR ENTRY 🇮🇳</span>
-                      </div>
-                    </div>
-
-                    {/* Student Name Confirmation */}
-                    <div className="text-[10px] text-slate-400 font-medium truncate">
-                      Student: <span className="text-slate-200 font-semibold">{studentData.name}</span>
-                    </div>
+              {/* ================= EVENT INFORMATION ================= */}
+              <div className="relative z-10 mx-4 sm:mx-5 my-2 p-2.5 sm:p-3 rounded-2xl bg-slate-950/80 border border-slate-800/90 text-left space-y-1.5">
+                <div className="grid grid-cols-1 gap-1.5 text-[11px] sm:text-xs text-slate-300">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <span className="font-semibold text-slate-200">15 August 2026</span>
                   </div>
-
-                  {/* Right Column: High-DPI Scannable QR Code */}
-                  <div className="shrink-0">
-                    <TicketQRCode
-                      studentName={studentData.name}
-                      className={studentData.className}
-                      ticketId={studentData.ticketId || 'UTR80-000000'}
-                      size={94}
-                    />
+                  <div className="flex items-center gap-2">
+                    <Clock className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                    <span className="font-semibold text-slate-200 truncate">Independence Day Celebration (08:00 AM)</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span className="font-semibold text-slate-200 truncate">Vivekanandha School – UTR</span>
                   </div>
                 </div>
 
-                {/* Verification Bar */}
-                <div className="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[9px] text-slate-400 font-medium">
-                  <span>Authorized by Vivekanandha School</span>
-                  <span className="text-emerald-400 font-semibold">● Verified Pass</span>
+                <div className="pt-1.5 border-t border-slate-800/80 text-center">
+                  <p className="text-[9.5px] sm:text-[10px] font-medium text-slate-400 italic">
+                    “Let us honor the past, celebrate the present, and inspire the future.”
+                  </p>
                 </div>
               </div>
 
-              {/* Micro Disclaimer */}
-              <div className="mt-2 text-center">
-                <span className="text-[9px] text-slate-500 font-medium">
-                  Official Entry Pass • Vivekanandha Educational Trust
+              {/* ================= PERFORATED SEPARATION LINE ================= */}
+              <div
+                ref={perforationRef}
+                className="relative my-2.5 sm:my-3 flex items-center justify-between z-20 h-5 px-6 sm:px-7"
+              >
+                {/* Perforated Dotted Line Left Segment */}
+                <div className="flex-1 border-b-2 border-dashed border-slate-700/80 mr-2" />
+
+                {/* Center Stub Badge */}
+                <span className="text-[8px] sm:text-[8.5px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-950 px-2 py-0.5 border border-slate-800 rounded-full shrink-0 shadow-sm whitespace-nowrap">
+                  TICKET STUB
                 </span>
-              </div>
-            </div>
 
-            {/* Bottom Tricolor Accent Bar */}
-            <div className="h-1.5 w-full grid grid-cols-3">
-              <div className="bg-[#FF9933]"></div>
-              <div className="bg-white"></div>
-              <div className="bg-[#138808]"></div>
+                {/* Perforated Dotted Line Right Segment */}
+                <div className="flex-1 border-b-2 border-dashed border-slate-700/80 ml-2" />
+              </div>
+
+              {/* ================= FREEDOM PASS DIGITAL ADMISSION STUB ================= */}
+              <div className="relative z-10 px-4 sm:px-5 pb-4 pt-1">
+                <div className="bg-slate-950/90 p-2.5 sm:p-3 rounded-2xl border border-amber-500/30 shadow-inner">
+                  {/* Stub Top Header */}
+                  <div className="flex items-center justify-between border-b border-slate-800/80 pb-2 mb-2 gap-2 min-w-0">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="text-sm sm:text-base shrink-0">🎟️</span>
+                      <div className="min-w-0">
+                        <span className="text-[11px] sm:text-xs font-black tracking-wider text-amber-400 uppercase block leading-none truncate">
+                          FREEDOM PASS
+                        </span>
+                        <span className="text-[8px] sm:text-[9px] font-bold text-slate-400 uppercase tracking-wider block truncate">
+                          DIGITAL ADMISSION
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Admit One Badge */}
+                    <span className="px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-700/60 text-[8px] sm:text-[9px] font-extrabold text-emerald-300 tracking-wider shrink-0 whitespace-nowrap">
+                      ADMIT ONE
+                    </span>
+                  </div>
+
+                  {/* Stub Details & Real QR Code */}
+                  <div className="flex items-center justify-between gap-2 min-w-0">
+                    {/* Left Column: Unique Ticket ID & Status */}
+                    <div className="flex-1 space-y-1.5 text-left min-w-0 pr-1">
+                      <div>
+                        <span className="text-[8.5px] font-bold uppercase tracking-widest text-slate-400 block mb-0.5">
+                          TICKET ID
+                        </span>
+                        <div className="font-mono font-bold text-[10.5px] sm:text-xs tracking-wider text-amber-300 bg-slate-900 px-1.5 py-0.5 rounded border border-amber-500/30 inline-block shadow-sm truncate max-w-full">
+                          {studentData.ticketId || 'UTR80-PENDING'}
+                        </div>
+                      </div>
+
+                      {/* Status Badge: VALID FOR ENTRY */}
+                      <div>
+                        <span className="text-[8.5px] font-bold uppercase tracking-widest text-slate-400 block mb-0.5">
+                          ENTRY STATUS
+                        </span>
+                        <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/40 text-[8px] sm:text-[9px] font-extrabold text-emerald-300 max-w-full">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                          <span className="truncate">VALID FOR ENTRY 🇮🇳</span>
+                        </div>
+                      </div>
+
+                      {/* Student Name Confirmation */}
+                      <div className="text-[9.5px] sm:text-[10px] text-slate-400 font-medium truncate max-w-full">
+                        Student: <span className="text-slate-200 font-semibold">{studentData.name}</span>
+                      </div>
+                    </div>
+
+                    {/* Right Column: High-DPI Scannable QR Code */}
+                    <div className="shrink-0 flex flex-col items-center justify-center pl-1">
+                      <TicketQRCode
+                        studentName={studentData.name}
+                        className={studentData.className}
+                        ticketId={studentData.ticketId || 'UTR80-000000'}
+                        size={80}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Verification Bar */}
+                  <div className="mt-2 pt-1.5 border-t border-slate-800/80 flex items-center justify-between text-[8.5px] sm:text-[9px] text-slate-400 font-medium">
+                    <span>Authorized by Vivekanandha School</span>
+                    <span className="text-emerald-400 font-semibold">● Verified Pass</span>
+                  </div>
+                </div>
+
+                {/* Micro Disclaimer */}
+                <div className="mt-2 text-center">
+                  <span className="text-[8.5px] sm:text-[9px] text-slate-500 font-medium">
+                    Official Entry Pass • Vivekanandha Educational Trust
+                  </span>
+                </div>
+              </div>
+
+              {/* Bottom Tricolor Accent Bar */}
+              <div className="h-1.5 w-full grid grid-cols-3">
+                <div className="bg-[#FF9933]"></div>
+                <div className="bg-white"></div>
+                <div className="bg-[#138808]"></div>
+              </div>
             </div>
           </div>
 

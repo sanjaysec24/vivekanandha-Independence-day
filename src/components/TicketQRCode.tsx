@@ -12,7 +12,7 @@ export const TicketQRCode: React.FC<TicketQRCodeProps> = ({
   studentName,
   className,
   ticketId,
-  size = 110,
+  size = 82,
 }) => {
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
 
@@ -28,7 +28,7 @@ Status: VALID FREEDOM PASS`;
   useEffect(() => {
     let isMounted = true;
     QRCode.toDataURL(qrContent, {
-      width: size * 2, // High DPI render
+      width: size * 2.5, // High DPI render for crisp scannability
       margin: 1.5,
       color: {
         dark: '#030712', // rich dark navy/black
@@ -51,20 +51,20 @@ Status: VALID FREEDOM PASS`;
   }, [qrContent, size]);
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center shrink-0">
       {/* QR Code Container with crisp white card & border */}
-      <div className="p-1.5 bg-white rounded-xl shadow-md border border-amber-400/40 flex items-center justify-center">
+      <div className="p-1 bg-white rounded-lg shadow-sm border border-amber-400/40 flex items-center justify-center">
         {qrDataUrl ? (
           <img
             src={qrDataUrl}
             alt={`QR Code for Ticket ${ticketId}`}
             style={{ width: size, height: size }}
-            className="rounded-lg object-contain"
+            className="rounded object-contain"
           />
         ) : (
           <div
             style={{ width: size, height: size }}
-            className="flex items-center justify-center bg-slate-100 rounded-lg text-slate-400 text-[10px]"
+            className="flex items-center justify-center bg-slate-100 rounded text-slate-400 text-[8px]"
           >
             Generating...
           </div>
@@ -72,8 +72,8 @@ Status: VALID FREEDOM PASS`;
       </div>
 
       {/* Label Below QR */}
-      <span className="text-[8px] font-mono font-bold tracking-wider text-amber-300/90 uppercase mt-1 text-center">
-        SCAN FOR EVENT ENTRY
+      <span className="text-[7.5px] sm:text-[8px] font-mono font-bold tracking-wider text-amber-300/90 uppercase mt-1 text-center whitespace-nowrap">
+        SCAN FOR ENTRY
       </span>
     </div>
   );
