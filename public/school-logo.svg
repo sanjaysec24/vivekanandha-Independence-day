@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <!-- Upper Text Path for VIVEKANANDHA ACADEMY -->
+    <path id="upperArc" d="M 68,250 A 182,182 0 1,1 432,250" fill="none" />
+    <!-- Lower Text Path for EDUCATION ELEVATE LIFE -->
+    <path id="lowerArc" d="M 432,250 A 182,182 0 0,1 68,250" fill="none" />
+    <!-- Ribbon Text Path -->
+    <path id="ribbonArc" d="M 140,375 Q 250,405 360,375" fill="none" />
+
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff7700" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Serrated Orange Gear / Scalloped Ring -->
+  <g id="outerGear" fill="#ea580c" stroke="#c2410c" stroke-width="1.5">
+    <!-- Outer circle base -->
+    <circle cx="250" cy="250" r="246" />
+    <!-- Gear teeth pattern (60 points) around edge -->
+    <path d="M 250,3 
+      L 255,10 L 263,4 L 267,12 L 276,7 L 279,16 L 288,12 L 290,21 L 300,18 L 301,27 L 311,25 L 311,35 L 321,34 L 320,44 L 330,44 L 328,54 L 338,55 L 335,65 L 345,67 L 341,77 L 350,80 L 345,90 L 354,94 L 348,104 L 357,109 L 350,119 L 358,125 L 350,135 L 357,142 L 348,151 L 355,159 L 345,168 L 351,176 L 340,184 L 345,193 L 333,200 L 337,210 L 324,217 L 327,227 L 314,233 L 316,244 L 302,249 L 303,259 L 289,264 L 289,275 L 274,279 L 274,289 L 259,292 L 258,302
+      A 247,247 0 1,0 250,3 Z" fill="#ea580c" opacity="0.15"/>
+  </g>
+
+  <!-- Orange outer border ridge -->
+  <circle cx="250" cy="250" r="240" fill="#f97316" stroke="#c2410c" stroke-width="2" />
+  <circle cx="250" cy="250" r="234" fill="#ffffff" />
+  <circle cx="250" cy="250" r="230" fill="#ea580c" />
+
+  <!-- Main Navy Blue Ring -->
+  <circle cx="250" cy="250" r="226" fill="#0d2358" stroke="#081738" stroke-width="2" />
+
+  <!-- Inner White Circle Field -->
+  <circle cx="250" cy="250" r="142" fill="#ffffff" stroke="#0d2358" stroke-width="4" />
+
+  <!-- Navy Ring Upper Text: VIVEKANANDHA ACADEMY -->
+  <text fill="#ffffff" font-family="'Plus Jakarta Sans', 'Arial Black', sans-serif" font-weight="900" font-size="28" letter-spacing="3.5">
+    <textPath href="#upperArc" startOffset="50%" text-anchor="middle">
+      VIVEKANANDHA ACADEMY
+    </textPath>
+  </text>
+
+  <!-- Navy Ring Lower Text: EDUCATION ELEVATE LIFE -->
+  <text fill="#ffffff" font-family="'Plus Jakarta Sans', 'Arial Black', sans-serif" font-weight="900" font-size="24.5" letter-spacing="3.8">
+    <textPath href="#lowerArc" startOffset="50%" text-anchor="middle">
+      EDUCATION ELEVATE LIFE
+    </textPath>
+  </text>
+
+  <!-- Left & Right Divider Dots on Navy Ring -->
+  <circle cx="58" cy="250" r="13" fill="#ffffff" stroke="#0d2358" stroke-width="2" />
+  <circle cx="442" cy="250" r="13" fill="#ffffff" stroke="#0d2358" stroke-width="2" />
+
+  <!-- INNER CONTENT: Rising Sun, Rays, Stars, Book, Laurel, Ribbon -->
+  <g id="innerEmblem">
+    <!-- Rising Sun Rays (Orange) -->
+    <g stroke="#f97316" stroke-width="3" stroke-linecap="round">
+      <line x1="250" y1="185" x2="250" y2="120" stroke-width="4.5" />
+      <line x1="232" y1="187" x2="215" y2="128" stroke-width="4" />
+      <line x1="268" y1="187" x2="285" y2="128" stroke-width="4" />
+      <line x1="216" y1="193" x2="183" y2="143" stroke-width="3.5" />
+      <line x1="284" y1="193" x2="317" y2="143" stroke-width="3.5" />
+      <line x1="202" y1="202" x2="156" y2="167" stroke-width="3" />
+      <line x1="298" y1="202" x2="344" y2="167" stroke-width="3" />
+      <line x1="192" y1="216" x2="136" y2="196" stroke-width="2.5" />
+      <line x1="308" y1="216" x2="364" y2="196" stroke-width="2.5" />
+    </g>
+
+    <!-- Rising Sun Dome -->
+    <path d="M 220,205 A 30,30 0 0,1 280,205 Z" fill="url(#sunGlow)" stroke="#c2410c" stroke-width="1.5" />
+
+    <!-- 5 Arching Stars at Top -->
+    <g fill="#0d2358">
+      <!-- Center Star (Largest) -->
+      <polygon points="250,108 253,117 262,117 255,123 257,132 250,126 243,132 245,123 238,117 247,117" />
+      <!-- Left 1 -->
+      <polygon points="228,114 231,121 238,121 232,126 234,133 228,128 222,133 224,126 218,121 225,121" transform="rotate(-10 228 123)" />
+      <!-- Right 1 -->
+      <polygon points="272,114 275,121 282,121 276,126 278,133 272,128 266,133 268,126 262,121 269,121" transform="rotate(10 272 123)" />
+      <!-- Left 2 -->
+      <polygon points="208,126 210,132 216,132 211,136 213,142 208,138 203,142 205,136 200,132 206,132" transform="rotate(-20 208 134)" />
+      <!-- Right 2 -->
+      <polygon points="292,126 294,132 300,132 295,136 297,142 292,138 287,142 289,136 284,132 290,132" transform="rotate(20 292 134)" />
+    </g>
+
+    <!-- Laurel Wreath Leaves (Left & Right) -->
+    <!-- Left Laurel -->
+    <g fill="#15803d">
+      <path d="M 182,190 C 175,200 170,225 174,255 C 178,285 192,305 204,320" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" />
+      <ellipse cx="177" cy="205" rx="8" ry="4" transform="rotate(-35 177 205)" />
+      <ellipse cx="172" cy="225" rx="8" ry="4" transform="rotate(-20 172 225)" />
+      <ellipse cx="171" cy="245" rx="8" ry="4" transform="rotate(-5 171 245)" />
+      <ellipse cx="174" cy="265" rx="8" ry="4" transform="rotate(10 174 265)" />
+      <ellipse cx="180" cy="285" rx="8" ry="4" transform="rotate(25 180 285)" />
+      <ellipse cx="190" cy="302" rx="8" ry="4" transform="rotate(45 190 302)" />
+    </g>
+    <!-- Right Laurel -->
+    <g fill="#15803d">
+      <path d="M 318,190 C 325,200 330,225 326,255 C 322,285 308,305 296,320" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" />
+      <ellipse cx="323" cy="205" rx="8" ry="4" transform="rotate(35 323 205)" />
+      <ellipse cx="328" cy="225" rx="8" ry="4" transform="rotate(20 328 225)" />
+      <ellipse cx="329" cy="245" rx="8" ry="4" transform="rotate(5 329 245)" />
+      <ellipse cx="326" cy="265" rx="8" ry="4" transform="rotate(-10 326 265)" />
+      <ellipse cx="320" cy="285" rx="8" ry="4" transform="rotate(-25 320 285)" />
+      <ellipse cx="310" cy="302" rx="8" ry="4" transform="rotate(-45 310 302)" />
+    </g>
+
+    <!-- Open Book in Center -->
+    <g id="openBook">
+      <!-- Book Outer Orange Trim & Base Shadow -->
+      <path d="M 250,295 C 220,290 175,290 162,305 L 158,225 C 172,212 220,212 250,220 C 280,212 328,212 342,225 L 338,305 C 325,290 280,290 250,295 Z" fill="#ea580c" />
+      
+      <!-- Book Green Pages -->
+      <!-- Left Page -->
+      <path d="M 250,288 C 223,283 182,283 166,298 L 163,222 C 178,208 223,208 250,216 Z" fill="#15803d" stroke="#ffffff" stroke-width="2.5" />
+      <!-- Right Page -->
+      <path d="M 250,288 C 277,283 318,283 334,298 L 337,222 C 322,208 277,208 250,216 Z" fill="#15803d" stroke="#ffffff" stroke-width="2.5" />
+
+      <!-- Spine Line -->
+      <line x1="250" y1="216" x2="250" y2="288" stroke="#0d2358" stroke-width="2" />
+
+      <!-- Left Page Tamil Letter 'அ' -->
+      <text x="214" y="260" fill="#ffffff" font-family="'Noto Sans Tamil', 'Latha', 'Tamil Sangam MN', sans-serif" font-weight="900" font-size="28" text-anchor="middle">
+        அ
+      </text>
+
+      <!-- Right Page English Letter 'A' -->
+      <text x="286" y="260" fill="#ffffff" font-family="'Plus Jakarta Sans', 'Arial Black', sans-serif" font-weight="900" font-size="26" text-anchor="middle">
+        A
+      </text>
+    </g>
+
+    <!-- Inkpot & Quill Pen below book -->
+    <g id="inkpotQuill">
+      <!-- Navy Inkpot Base -->
+      <path d="M 238,310 C 238,305 262,305 262,310 L 266,324 C 266,330 234,330 234,324 Z" fill="#0d2358" stroke="#081738" stroke-width="1.5" />
+      <!-- Quill Leaf / Feather pointing right -->
+      <path d="M 250,305 C 255,290 280,270 295,265 C 285,278 275,295 253,308 Z" fill="#0d2358" />
+    </g>
+
+    <!-- Ribbon Banner with Tamil Text: தமிழ் எங்கள் உயிர் -->
+    <g id="ribbonBanner">
+      <!-- Ribbon Tails (Left & Right green ends) -->
+      <polygon points="135,355 155,340 155,370 135,385 145,370" fill="#15803d" stroke="#0d2358" stroke-width="1" />
+      <polygon points="365,355 345,340 345,370 365,385 355,370" fill="#15803d" stroke="#0d2358" stroke-width="1" />
+
+      <!-- Main White Ribbon Body -->
+      <path d="M 148,348 Q 250,380 352,348 L 350,378 Q 250,408 150,378 Z" fill="#ffffff" stroke="#15803d" stroke-width="2.5" />
+      
+      <!-- Tamil Inscription: தமிழ் எங்கள் உயிர் -->
+      <text fill="#b91c1c" font-family="'Noto Sans Tamil', 'Latha', 'Tamil Sangam MN', sans-serif" font-weight="bold" font-size="14.5" letter-spacing="1">
+        <textPath href="#ribbonArc" startOffset="50%" text-anchor="middle">
+          தமிழ் எங்கள் உயிர்
+        </textPath>
+      </text>
+    </g>
+  </g>
+</svg>

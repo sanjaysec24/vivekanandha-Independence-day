@@ -45,12 +45,13 @@ export const HeroSection: React.FC = () => {
           <div className="relative w-20 h-20 rounded-2xl bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 border-2 border-slate-700/80 p-2 shadow-xl shadow-slate-950 flex flex-col items-center justify-center backdrop-blur-md">
             {/* Tricolor top border accent */}
             <div className="absolute top-0 left-0 right-0 h-1 rounded-t-xl bg-gradient-to-r from-[#FF9933] via-white to-[#138808]" />
-            <span className="text-3xl filter drop-shadow">🇮🇳</span>
-            <div className="mt-1 flex items-center gap-1">
-              <span className="text-[9px] font-black tracking-wider text-slate-300 uppercase">
-                1947–2026
-              </span>
-            </div>
+            <span className="text-base font-black tracking-widest text-amber-400 uppercase leading-none drop-shadow-sm">
+              IND
+            </span>
+            <div className="w-7 h-0.5 rounded-full bg-gradient-to-r from-[#FF9933] via-white to-[#138808] my-1.5 opacity-90" />
+            <span className="text-[9.5px] font-black tracking-wider text-slate-200 uppercase whitespace-nowrap leading-none">
+              1947–2026
+            </span>
           </div>
         </motion.div>
 

@@ -1,6 +1,5 @@
 import React from 'react';
-import { Sparkles, Flag, Calendar } from 'lucide-react';
-import { AshokaChakra } from './AshokaChakra';
+import { SchoolLogo } from './SchoolLogo';
 
 export const Header: React.FC = () => {
   return (
@@ -10,15 +9,15 @@ export const Header: React.FC = () => {
     >
       <div className="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
         {/* School Logo & Title */}
-        <div className="flex items-center space-x-2.5">
-          <div className="w-8 h-8 rounded-full bg-slate-900 border border-amber-500/40 p-1 flex items-center justify-center shadow-inner">
-            <AshokaChakra size={22} color="#38bdf8" />
+        <div className="flex items-center space-x-2.5 min-w-0">
+          <div className="w-8 h-8 rounded-full bg-slate-900 border border-amber-500/40 p-0.5 flex items-center justify-center shadow-inner shrink-0 overflow-hidden">
+            <SchoolLogo className="w-full h-full" showGlow={false} />
           </div>
-          <div>
-            <div className="text-[11px] font-bold tracking-widest text-amber-400 uppercase leading-none">
+          <div className="min-w-0">
+            <div className="text-[11px] font-bold tracking-widest text-amber-400 uppercase leading-none truncate">
               VIVEKANANDHA SCHOOL
             </div>
-            <div className="text-[10px] font-semibold tracking-wider text-slate-400 leading-tight">
+            <div className="text-[10px] font-semibold tracking-wider text-slate-400 leading-tight truncate">
               UTHIRAMERUR • ESTD. 2009
             </div>
           </div>
