@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { MainActionCard } from './components/MainActionCard';
@@ -11,6 +12,7 @@ import { StudentDetailsForm } from './components/StudentDetailsForm';
 import { FreedomPassTicket } from './components/FreedomPassTicket';
 import { EventScheduleCard } from './components/EventScheduleCard';
 import { Footer } from './components/Footer';
+import { CinematicIntro } from './components/CinematicIntro';
 import { StudentData } from './types';
 
 // Generates a random 6-digit ticket ID formatted as UTR80-XXXXXX
@@ -22,6 +24,24 @@ const generateTicketId = (): string => {
 export default function App() {
   const [studentData, setStudentData] = useState<StudentData | null>(null);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
+  
+  // Show intro only once per browser session
+  const [showIntro, setShowIntro] = useState<boolean>(() => {
+    try {
+      return !sessionStorage.getItem('vsn_freedom_intro_shown');
+    } catch {
+      return true;
+    }
+  });
+
+  const handleCompleteIntro = useCallback(() => {
+    setShowIntro(false);
+    try {
+      sessionStorage.setItem('vsn_freedom_intro_shown', 'true');
+    } catch {
+      // Ignore storage errors in restricted iframes
+    }
+  }, []);
 
   const handleScrollToForm = useCallback(() => {
     const targetElement = document.getElementById('student-form-section');
@@ -66,8 +86,20 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-slate-100 flex flex-col justify-between overflow-x-hidden">
-      {/* Centered Mobile-First Frame */}
-      <div className="w-full max-w-md mx-auto min-h-screen flex flex-col shadow-2xl bg-slate-950 border-x border-slate-800/40 relative">
+      {/* Cinematic Intro Animation Overlay */}
+      <AnimatePresence>
+        {showIntro && (
+          <CinematicIntro onComplete={handleCompleteIntro} />
+        )}
+      </AnimatePresence>
+
+      {/* Centered Mobile-First Main Frame */}
+      <motion.div
+        initial={showIntro ? { opacity: 0.8, filter: 'blur(8px)', scale: 0.99 } : { opacity: 1, filter: 'blur(0px)', scale: 1 }}
+        animate={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+        transition={{ duration: 0.7, ease: 'easeOut' }}
+        className="w-full max-w-md mx-auto min-h-screen flex flex-col shadow-2xl bg-slate-950 border-x border-slate-800/40 relative"
+      >
         {/* Sticky School Topbar Header */}
         <Header />
 
@@ -99,7 +131,7 @@ export default function App() {
 
         {/* Footer */}
         <Footer />
-      </div>
+      </motion.div>
     </div>
   );
 }
