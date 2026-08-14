@@ -595,11 +595,20 @@ export const FreedomPassTicket: React.FC<FreedomPassTicketProps> = ({
                   </h3>
 
                   {/* Mentorship & Student Credits Message */}
-                  <p className="text-xs sm:text-sm text-slate-200 mt-2.5 leading-relaxed font-medium">
-                    This website was proudly built by the talented students of{' '}
-                    <span className="text-amber-400 font-extrabold">Class 5 &amp; Class 6</span>, under the mentorship of{' '}
-                    <span className="text-sky-300 font-extrabold">Sanjay Kumar</span>.
-                  </p>
+                  <div className="mt-2.5 text-slate-200 font-medium space-y-1">
+                    <p className="text-xs sm:text-sm leading-relaxed">
+                      This website was proudly built by the talented students of{' '}
+                      <span className="text-amber-400 font-extrabold">Class 5 &amp; Class 6</span>, under the mentorship of
+                    </p>
+                    <div className="pt-0.5 inline-block">
+                      <div className="text-xs sm:text-sm text-sky-300 font-extrabold tracking-wide">
+                        Sanjaykumar.B
+                      </div>
+                      <div className="text-[10px] sm:text-[11px] text-sky-200/80 font-medium italic tracking-wider">
+                        B.Tech (AI&amp;DS)
+                      </div>
+                    </div>
+                  </div>
 
                   {/* Subtle School & Badge Footer */}
                   <div className="mt-3.5 pt-2.5 border-t border-slate-800/80 flex items-center justify-center gap-2 text-[10px] sm:text-[11px] font-semibold text-slate-400">

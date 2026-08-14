@@ -55,21 +55,21 @@ export const HeroSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Main Heading: 80th Independence Day */}
+        {/* Main Heading: 80TH INDEPENDENCE DAY */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-1"
         >
-          <div className="inline-block">
-            <h1 className="text-3xl xs:text-4xl font-extrabold tracking-tight font-heading text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-200 to-amber-400">
-              80th Independence Day
-            </h1>
-          </div>
+          <h1 className="font-extrabold uppercase font-heading text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-200 to-amber-400 flex flex-col items-center justify-center leading-[1.08] text-[clamp(1.45rem,5.6vw,2.15rem)] drop-shadow-sm">
+            <span className="tracking-[0.03em] whitespace-nowrap">80TH INDEPENDENCE</span>
+            <span className="tracking-[0.18em] text-[clamp(1.35rem,5.2vw,2.05rem)]">DAY</span>
+          </h1>
 
-          <h2 className="text-lg xs:text-xl font-bold tracking-wide text-slate-200 mt-1 flex items-center justify-center gap-2">
+          <h2 className="text-sm sm:text-base font-bold tracking-wider text-slate-200 mt-2 flex items-center justify-center gap-2">
             <span className="w-6 h-[1px] bg-gradient-to-r from-transparent to-[#FF9933]"></span>
-            <span>Celebration 2026</span>
+            <span className="uppercase">Celebration 2026</span>
             <span className="w-6 h-[1px] bg-gradient-to-l from-transparent to-[#138808]"></span>
           </h2>
         </motion.div>

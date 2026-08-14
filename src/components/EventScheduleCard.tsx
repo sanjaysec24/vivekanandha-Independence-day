@@ -5,9 +5,7 @@ import {
   Flag,
   Users,
   Music2,
-  Award,
-  Shirt,
-  Sparkles,
+  Music,
 } from 'lucide-react';
 import { StudentData } from '../types';
 
@@ -15,7 +13,7 @@ interface EventScheduleCardProps {
   studentData?: StudentData | null;
 }
 
-export const EventScheduleCard: React.FC<EventScheduleCardProps> = ({ studentData }) => {
+export const EventScheduleCard: React.FC<EventScheduleCardProps> = () => {
   const scheduleItems = [
     {
       time: '09:00 AM',
@@ -42,20 +40,14 @@ export const EventScheduleCard: React.FC<EventScheduleCardProps> = ({ studentDat
       iconBg: 'bg-emerald-500/10 border-emerald-500/30',
     },
     {
-      time: '10:30 AM',
-      title: 'Awards & Celebrations',
-      desc: 'Recognition, celebrations, and special Independence Day activities.',
-      icon: Award,
+      time: '11:00 AM',
+      title: 'Ending Ceremony & National Anthem',
+      desc: 'A proud conclusion to the celebration with the National Anthem.',
+      icon: Flag,
       iconColor: 'text-amber-300',
       iconBg: 'bg-amber-400/10 border-amber-400/30',
     },
   ];
-
-  const assignedDressText =
-    studentData?.assignedDress?.trim() ||
-    (studentData
-      ? `White Uniform with Tricolor Badge (Class ${studentData.className})`
-      : null);
 
   return (
     <section id="event-highlights-section" className="px-4 py-3">
@@ -118,57 +110,6 @@ export const EventScheduleCard: React.FC<EventScheduleCardProps> = ({ studentDat
               </div>
             );
           })}
-        </div>
-
-        {/* Divider */}
-        <div className="my-3.5 border-t border-slate-800/80" />
-
-        {/* Personalized Student Dress Allocation Section */}
-        <div className="rounded-xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 border border-amber-500/30 p-3 sm:p-3.5">
-          <div className="flex items-start gap-2.5">
-            {/* Shirt Icon inside matching rounded container */}
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500/20 to-sky-500/20 border border-emerald-500/40 flex items-center justify-center shrink-0 shadow-inner">
-              <Shirt className="w-4 h-4 text-emerald-400" />
-            </div>
-
-            <div className="min-w-0 flex-1 space-y-1">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[10px] sm:text-[10.5px] font-black uppercase tracking-wider text-amber-400">
-                  STUDENT DRESS ALLOCATION
-                </span>
-                {studentData && (
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-emerald-950/60 border border-emerald-500/30 text-[9px] font-bold text-emerald-300">
-                    <Sparkles className="w-2.5 h-2.5 text-emerald-400" />
-                    Personalized for {studentData.name.split(' ')[0]}
-                  </span>
-                )}
-              </div>
-
-              {assignedDressText ? (
-                <div className="pt-0.5">
-                  <p className="text-xs sm:text-[12.5px] font-semibold text-slate-200 break-words">
-                    <span className="text-slate-400 font-medium">Assigned Dress: </span>
-                    <strong className="text-amber-300 font-bold">{assignedDressText}</strong>
-                  </p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">
-                    Please ensure your child arrives in their assigned attire ready for assembly by 08:45 AM.
-                  </p>
-                </div>
-              ) : (
-                <div className="pt-0.5">
-                  <p className="text-xs sm:text-[12px] font-medium text-slate-300 break-words">
-                    <span className="text-slate-400">Assigned Dress: </span>
-                    <span className="text-amber-300/90 font-medium italic">
-                      Dress details will be announced by the school.
-                    </span>
-                  </p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">
-                    Generate your Freedom Pass to view personalized instructions.
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
         </div>
       </div>
     </section>
